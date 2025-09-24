@@ -229,6 +229,11 @@ its getter (Bug#41853)."
     (should (equal target '(:d "b" :a "a" :b nil :c "c")))
     (cl-rotatef (plist-get target ":e" #'string=)
                 (plist-get target ":d" #'string=))
-    (should (equal target '(":e" "b" :d nil :a "a" :b nil :c "c")))))
+    (should (equal target '(":e" "b" :d nil :a "a" :b nil :c "c"))))
+
+  ;; Return value from the setter
+  (let ((plist (list :a "a" :b "b" :c "c")))
+    (should (equal "modify" (setf (plist-get plist :a) "modify")))
+    (should (equal "create" (setf (plist-get plist :x) "create")))))
 
 ;;; gv-tests.el ends here
